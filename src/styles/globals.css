@@ -9,17 +9,16 @@
 	--foreground: #171717;
 }
 
-@theme inline {
-	--color-background: var(--background-1);
-	--color-background-2: var(--background-2);
-	--color-background-3: var(--background-3);
-	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
-	--color-surface: var(--color-1);
+.dark {
+	--background-1: rgb(28, 28, 30);
+	--background-2: #252527;
+	--background-3: #303032;
+	--hover-1: #3b3b3c;
+	--color-1: #3b3b3c;
+	--foreground: #ededed;
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
 	:root {
 		--background-1: rgb(28, 28, 30);
 		--background-2: #252527;
@@ -28,7 +27,7 @@
 		--color-1: #3b3b3c;
 		--foreground: #ededed;
 	}
-}
+} */
 
 body {
 	background: var(--background-1);

@@ -8,6 +8,7 @@ import { Space } from './ui/space'
 import { Button } from './ui/button'
 import { useAuth } from '@/hooks'
 import clsx from 'clsx'
+import ThemeToggle from './ui/button/theme-toggle'
 
 export function Header() {
 	const [isOpen, setIsOpen] = useState(false)
@@ -36,17 +37,20 @@ export function Header() {
 			<header className='bg-[var(--background-2)] border-b shadow-sm fixed w-full top-0 left-0 z-50'>
 				<div className='max-w-6xl mx-auto flex justify-between items-center px-4 py-1'>
 					<h1 className='text-xl font-bold'>Worly</h1>
+					<div className='flex gap-6'>
+						<ThemeToggle />
 
-					{/* Кнопка открытия/закрытия */}
-					<button
-						onClick={() => setIsOpen(!isOpen)}
-						className='p-2 rounded-md hover:bg-gray-100 transition md:hidden'
-						aria-label='Toggle menu'
-					>
-						{isOpen ? <X size={24} /> : <Menu size={24} />}
-					</button>
-					{/* Навигация для десктопа */}
-					<HeaderNav className='hidden md:flex gap-6' />
+						<button
+							onClick={() => setIsOpen(!isOpen)}
+							className='p-2 rounded-md hover:bg-gray-100 transition md:hidden'
+							aria-label='Toggle menu'
+						>
+							{isOpen ? <X size={24} /> : <Menu size={24} />}
+						</button>
+
+						{/* Навигация для десктопа */}
+						<HeaderNav className='hidden md:flex gap-6' />
+					</div>
 				</div>
 
 				{/* Мобильное меню */}
@@ -57,7 +61,7 @@ export function Header() {
 					)}
 				/>
 			</header>
-			<Space h={40} />
+			<Space h={60} />
 		</>
 	)
 }
