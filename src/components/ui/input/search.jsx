@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Input } from '../index'
+import { Input } from './index'
 import { useKeyboardNavigation } from '@/hooks'
 
 export function SearchInput({

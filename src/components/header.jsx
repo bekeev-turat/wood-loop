@@ -1,45 +1,92 @@
 'use client'
-import { appRouts } from '@/const/routs'
+
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import Link from 'next/link'
+import { appRouts } from '@/const/routs'
+import { Space } from './ui/space'
 import { Button } from './ui/button'
 import { useAuth } from '@/hooks'
+import clsx from 'clsx'
 
 export function Header() {
+	const [isOpen, setIsOpen] = useState(false)
+	const [show, setShow] = useState(false)
+
+	const handleClickOutside = (e) => {
+		if (e.target.classList.contains('backdrop')) {
+			setShow(false)
+			setTimeout(() => setIsOpen(false), 200)
+		}
+	}
+
+	return (
+		<>
+			{isOpen && (
+				<div
+					className={`backdrop fixed inset-0 bg-black/50 z-10 transition-opacity duration-300 ${
+						isOpen
+							? 'opacity-100 pointer-events-auto'
+							: 'opacity-0 pointer-events-none'
+					}`}
+					onClick={handleClickOutside}
+				></div>
+			)}
+
+			<header className='bg-[var(--background-2)] border-b shadow-sm fixed w-full top-0 left-0 z-50'>
+				<div className='max-w-6xl mx-auto flex justify-between items-center px-4 py-1'>
+					<h1 className='text-xl font-bold'>Worly</h1>
+
+					{/* Кнопка открытия/закрытия */}
+					<button
+						onClick={() => setIsOpen(!isOpen)}
+						className='p-2 rounded-md hover:bg-gray-100 transition md:hidden'
+						aria-label='Toggle menu'
+					>
+						{isOpen ? <X size={24} /> : <Menu size={24} />}
+					</button>
+					{/* Навигация для десктопа */}
+					<HeaderNav className='hidden md:flex gap-6' />
+				</div>
+
+				{/* Мобильное меню */}
+				<HeaderNav
+					className={clsx(
+						'md:hidden flex flex-col items-center gap-4 bg-white text-black border-t transition-all duration-300 overflow-hidden',
+						isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0',
+					)}
+				/>
+			</header>
+			<Space h={40} />
+		</>
+	)
+}
+
+export function HeaderNav({ className }) {
 	const { user, loading } = useAuth()
 
 	return (
-		<header className='bg-[var(--background-2)] relative py-2'>
-			<div className='flex justify-between items-center px-2.5 py-1  max-w-7xl w-full mx-auto'>
-				<Link
-					className='hover:bg-[var(--hover-1)] transition rounded-xl'
-					href={appRouts.home}
-				>
-					<div className='rounded-full bg-amber-50 w-9 h-9'></div>
-				</Link>
+		<nav className={className}>
+			<Link
+				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
+				href={appRouts.words}
+			>
+				Слова на сегодня
+			</Link>
+			<Link
+				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
+				href={appRouts.addWord}
+			>
+				Добавить слово
+			</Link>
 
-				<div className='flex gap-2'>
-					<Link
-						className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
-						href={appRouts.words}
-					>
-						Слова на сегодня
-					</Link>
-					<Link
-						className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
-						href={appRouts.addWord}
-					>
-						Добавить слово
-					</Link>
-
-					{loading ? (
-						<Button>... Загрузка</Button>
-					) : (
-						<Button link={user?.email ? '/user' : '/auth/login'}>
-							{user?.email ? 'Профиль' : 'Вход'}
-						</Button>
-					)}
-				</div>
-			</div>
-		</header>
+			{loading ? (
+				<Button>... Загрузка</Button>
+			) : (
+				<Button link={user?.email ? '/user' : '/auth/login'}>
+					{user?.email ? 'Профиль' : 'Вход'}
+				</Button>
+			)}
+		</nav>
 	)
 }

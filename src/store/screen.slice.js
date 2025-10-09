@@ -1,7 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
-	width: 0, // по умолчанию (SSR ещё не знает ширину)
+	width: 0,
+	isMobile: false,
 }
 
 const screenSlice = createSlice({
@@ -10,9 +11,13 @@ const screenSlice = createSlice({
 	reducers: {
 		setWidth: (state, action) => {
 			state.width = action.payload
+			state.isMobile = action.payload <= 768
+		},
+		setInitialDeviceType: (state, action) => {
+			state.isMobile = action.payload
 		},
 	},
 })
 
-export const { setWidth } = screenSlice.actions
+export const { setWidth, setInitialDeviceType } = screenSlice.actions
 export default screenSlice.reducer

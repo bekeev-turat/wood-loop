@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { Fragment, useState } from 'react'
-import AudioButton from '../button/audio'
+import AudioButton from './button/audio'
 
 export function WordsTable({
 	words,

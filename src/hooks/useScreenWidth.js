@@ -1,4 +1,3 @@
-// shared/lib/useScreenWidth.ts
 'use client'
 
 import { useEffect } from 'react'
@@ -26,6 +25,7 @@ export const useScreenWidth = () => {
 
 	return {
 		width,
-		isMobile: width > 0 && width <= 768,
+		loading: width === 0,
+		isMobile: width <= 768,
 	}
 }

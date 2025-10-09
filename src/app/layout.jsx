@@ -1,6 +1,7 @@
 import '@/styles/globals.css'
-import { Header } from '@/components/header'
+
 import { ReduxProvider } from '@/providers/ReduxProvider'
+import { Header } from '@/components/header'
 
 export const metadata = {
 	title: 'WordLoop',
