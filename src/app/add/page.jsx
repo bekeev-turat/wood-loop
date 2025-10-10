@@ -1,6 +1,5 @@
 'use client'
 
-import { useDispatch } from 'react-redux'
 import WordForm from '@/components/word-form'
 import { Space } from '@/components/ui/space'
 import { useAuth, useUserWords } from '@/hooks'
@@ -19,10 +18,12 @@ export default function AddPage() {
 	}
 
 	return (
-		<main className='p-3 md:p-6 max-w-5xl w-full mx-auto'>
-			<h1 className='text-2xl font-bold mb-4'>➕ Добавить слово</h1>
+		<div >
+			<h1 className='max-w-5xl mx-auto text-2xl font-bold'>
+				➕ Добави слово
+			</h1>
 			<Space h={20} />
 			<WordForm addWord={handleAddWord} userId={user?.uid || 'mock-user'} />
-		</main>
+		</div>
 	)
 }

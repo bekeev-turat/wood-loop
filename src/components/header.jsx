@@ -34,7 +34,7 @@ export function Header() {
 				></div>
 			)}
 
-			<header className='bg-[var(--background-2)] border-b shadow-sm fixed w-full top-0 left-0 z-50'>
+			<header className='bg-[var(--color-bg-secondary)] shadow-sm fixed w-full top-0 left-0 z-50'>
 				<div className='max-w-6xl mx-auto flex justify-between items-center px-4 py-1'>
 					<h1 className='text-xl font-bold'>Worly</h1>
 					<div className='flex gap-6'>
@@ -42,7 +42,7 @@ export function Header() {
 
 						<button
 							onClick={() => setIsOpen(!isOpen)}
-							className='p-2 rounded-md hover:bg-gray-100 transition md:hidden'
+							className='p-2 rounded-md hover:bg-[var(--color-hover)] transition md:hidden'
 							aria-label='Toggle menu'
 						>
 							{isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -56,12 +56,12 @@ export function Header() {
 				{/* Мобильное меню */}
 				<HeaderNav
 					className={clsx(
-						'md:hidden flex flex-col items-center gap-4 bg-white text-black border-t transition-all duration-300 overflow-hidden',
+						'md:hidden flex flex-col items-center gap-4 bg-white text-black transition-all duration-300 overflow-hidden',
 						isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0',
 					)}
 				/>
 			</header>
-			<Space h={60} />
+			<Space h={80} />
 		</>
 	)
 }
@@ -71,6 +71,12 @@ export function HeaderNav({ className }) {
 
 	return (
 		<nav className={className}>
+			<Link
+				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
+				href={appRouts.home}
+			>
+				Главная
+			</Link>
 			<Link
 				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
 				href={appRouts.words}

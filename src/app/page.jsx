@@ -8,7 +8,7 @@ export default function HomePage() {
 	const dispatch = useDispatch()
 
 	return (
-		<main className='p-6'>
+		<div className='container rounded-2xl mx-auto max-w-6xl p-5'>
 			<h1 className='text-2xl font-bold mb-4'>📖 Мои слова</h1>
 
 			{words.length === 0 && <p>Пока нет слов. Добавьте новые 👉 /add</p>}
@@ -28,6 +28,6 @@ export default function HomePage() {
 					</li>
 				))}
 			</ul>
-		</main>
+		</div>
 	)
 }
