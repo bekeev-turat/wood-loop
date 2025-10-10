@@ -55,10 +55,12 @@ export function Header() {
 
 				{/* Мобильное меню */}
 				<HeaderNav
+					isMobile={true}
 					className={clsx(
-						'md:hidden flex flex-col items-center gap-4 bg-white text-black transition-all duration-300 overflow-hidden',
+						'md:hidden flex flex-col items-center gap-2 bg-white text-black transition-all duration-300 overflow-hidden py-4',
 						isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0',
 					)}
+					onClick={() => isOpen(false)}
 				/>
 			</header>
 			<Space h={80} />
@@ -66,32 +68,40 @@ export function Header() {
 	)
 }
 
-export function HeaderNav({ className }) {
-	const { user, loading } = useAuth()
+export function HeaderNav({ className, isMobile, onClick }) {
+	const { user } = useAuth()
 
 	return (
 		<nav className={className}>
 			<Link
-				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
+				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition text-nowrap'
 				href={appRouts.home}
+				onClick={onClick}
 			>
 				Главная
 			</Link>
 			<Link
-				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
+				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition text-nowrap'
 				href={appRouts.words}
+				onClick={onClick}
 			>
 				Слова на сегодня
 			</Link>
 			<Link
-				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition rounded-xl text-nowrap'
+				className='hover:bg-[var(--hover-1)] flex items-center p-2 transition text-nowrap'
 				href={appRouts.addWord}
+				onClick={onClick}
 			>
 				Добавить слово
 			</Link>
-
-			{loading ? (
-				<Button>... Загрузка</Button>
+			{isMobile ? (
+				<Link
+					className='hover:bg-[var(--hover-1)] flex items-center p-2 transition'
+					href={user?.email ? '/user' : '/auth/login'}
+					onClick={onClick}
+				>
+					{user?.email ? 'Профиль' : 'Вход'}
+				</Link>
 			) : (
 				<Button link={user?.email ? '/user' : '/auth/login'}>
 					{user?.email ? 'Профиль' : 'Вход'}

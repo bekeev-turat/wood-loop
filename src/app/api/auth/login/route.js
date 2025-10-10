@@ -22,7 +22,6 @@ export async function POST(request) {
 		})
 		return response
 	} catch (err) {
-		console.error('Login failed:', err)
 		return NextResponse.json({ error: 'Login failed' }, { status: 401 })
 	}
 }
