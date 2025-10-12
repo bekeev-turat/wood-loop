@@ -19,6 +19,7 @@ export default function WordForm({ addWord, userId }) {
 		translateWord,
 		loading: loadingTranslate,
 		error: errorTranslate,
+		reset,
 	} = useTranslate()
 	const [en, setEn] = useState('')
 
@@ -64,6 +65,7 @@ export default function WordForm({ addWord, userId }) {
 
 		await addWord(wordObj)
 
+		reset()
 		setEn('')
 		setTranscription('[---]')
 		setAudio('')
