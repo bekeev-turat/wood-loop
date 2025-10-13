@@ -8,6 +8,10 @@ import {
 	loginAnonymously,
 	logout,
 } from './auth.thunks'
+import {
+	clearUserFromStorage,
+	saveUserToStorage,
+} from '@/utils/save-user-to-storage'
 
 const authSlice = createSlice({
 	name: 'auth',
@@ -20,6 +24,7 @@ const authSlice = createSlice({
 		setUser: (state, action) => {
 			state.user = action.payload
 			state.loading = false
+			saveUserToStorage(action.payload)
 		},
 	},
 	extraReducers: (builder) => {
@@ -27,21 +32,26 @@ const authSlice = createSlice({
 			.addCase(registerWithEmail.fulfilled, (state, action) => {
 				state.user = action.payload
 				state.loading = false
+				saveUserToStorage(action.payload)
 			})
 			.addCase(loginWithEmail.fulfilled, (state, action) => {
 				state.user = action.payload
 				state.loading = false
+				saveUserToStorage(action.payload)
 			})
 			.addCase(loginWithGoogle.fulfilled, (state, action) => {
 				state.user = action.payload
 				state.loading = false
+				saveUserToStorage(action.payload)
 			})
 			.addCase(loginAnonymously.fulfilled, (state, action) => {
 				state.user = action.payload
 				state.loading = false
+				saveUserToStorage(action.payload)
 			})
 			.addCase(logout.fulfilled, (state) => {
 				state.user = null
+				clearUserFromStorage()
 			})
 			.addMatcher(
 				(action) =>

@@ -1,6 +1,9 @@
 import '@/styles/globals.css'
-import { Header } from '@/components/header'
+
+import { ThemeProvider } from 'next-themes'
+
 import { ReduxProvider } from '@/providers/ReduxProvider'
+import { Header } from '@/components/header'
 
 export const metadata = {
 	title: 'WordLoop',
@@ -9,12 +12,18 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
 	return (
-		<html lang='ru'>
+		<html lang='ru' suppressHydrationWarning>
 			<body className='antialiased'>
-				<ReduxProvider>
-					<Header />
-					<main>{children}</main>
-				</ReduxProvider>
+				<ThemeProvider
+					attribute='class'
+					defaultTheme='light'
+					enableSystem={false}
+				>
+					<ReduxProvider>
+						<Header />
+						<main>{children}</main>
+					</ReduxProvider>
+				</ThemeProvider>
 			</body>
 		</html>
 	)

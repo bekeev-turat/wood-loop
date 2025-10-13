@@ -1,6 +1,5 @@
 'use client'
 
-
 import { useState } from 'react'
 import { useFetch } from './useFetch'
 
@@ -23,5 +22,11 @@ export function useTranslate() {
 		}
 	}
 
-	return { translated, translateWord, loading, error }
+	const reset = () => {
+		console.log(55);
+		
+		setTranslated('')
+	}
+
+	return { translated, translateWord, loading, error, reset }
 }

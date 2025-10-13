@@ -29,11 +29,11 @@ export default function WordCalendar({
 	}, [userId])
 
 	return (
-		<Calendar
-			startDate={startDate}
-			stats={stats}
-			selectedDays={selectedDays}
-			setSelectedDays={setSelectedDays}
-		/>
+			<Calendar
+				startDate={startDate}
+				stats={stats}
+				selectedDays={selectedDays}
+				setSelectedDays={setSelectedDays}
+			/>
 	)
 }

@@ -9,7 +9,9 @@ export const initAuthListener = () => (dispatch) => {
 				setUser({
 					uid: user.uid,
 					email: user.email,
-					name: user.displayName,
+					displayName: user.displayName,
+					createdAt: user.createdAt,
+					photoURL: user.photoURL,
 					isAnonymous: user.isAnonymous,
 				}),
 			)

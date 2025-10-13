@@ -51,7 +51,7 @@ export const Calendar = ({
 		<div className='space-y-4'>
 			{/* кнопка очистки */}
 			<div className='flex justify-between items-center'>
-				<h3 className='font-semibold'>📅 План повторений</h3>
+				<h3 className='font-semibold textlg'>📅 План повторений</h3>
 				<Button variant='border' className='max-w-40' onClick={handleClear}>
 					Очистить
 				</Button>

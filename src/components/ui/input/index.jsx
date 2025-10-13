@@ -1,5 +1,3 @@
-
-
 import { clsx } from 'clsx'
 
 export const Input = ({
@@ -14,7 +12,7 @@ export const Input = ({
 			className={clsx(
 				'w-full px-4 py-2 border rounded-xl outline-none transition-colors duration-200',
 				variant === 'input' &&
-					'border border-[#444] bg-[#2e2e2e]',
+					'border border-[var(--border)] bg-[var(--color-bg-tertiary)]',
 
 				variant === 'border' &&
 					'border-gray-300 focus:ring-indigo-200 focus:ring-2',

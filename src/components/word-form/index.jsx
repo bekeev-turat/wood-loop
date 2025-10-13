@@ -7,6 +7,7 @@ import { WordsTable } from '../ui/words-table'
 import { Space } from '../ui/space'
 import WordCalendar from './word-calendar'
 import { Button } from '../ui/button'
+import { BgWrapper } from '../ui/bg-wrapper'
 
 export default function WordForm({ addWord, userId }) {
 	const [selectedDays, setSelectedDays] = useState([])
@@ -18,6 +19,7 @@ export default function WordForm({ addWord, userId }) {
 		translateWord,
 		loading: loadingTranslate,
 		error: errorTranslate,
+		reset,
 	} = useTranslate()
 	const [en, setEn] = useState('')
 
@@ -63,6 +65,7 @@ export default function WordForm({ addWord, userId }) {
 
 		await addWord(wordObj)
 
+		reset()
 		setEn('')
 		setTranscription('[---]')
 		setAudio('')
@@ -71,40 +74,42 @@ export default function WordForm({ addWord, userId }) {
 
 	return (
 		<form onSubmit={handleSubmit} className='space-y-3'>
-			<WordInputEnglish onChange={setEn} />
-			{error && <p className='text-red-500'>{error}</p>}
-			{errorTranslate && <p className='text-red-500'>{errorTranslate}</p>}
+			<BgWrapper bgColor='primary'>
+				<WordInputEnglish onChange={setEn} />
+				{error && <p className='text-red-500'>{error}</p>}
+				{errorTranslate && <p className='text-red-500'>{errorTranslate}</p>}
+
+				<Space h={40} />
+				<WordsTable
+					words={[
+						{
+							id: 'preview',
+							en: loadingTranslate ? 'Загрузка...' : en || '___',
+							transcription: loadingTranslate ? '[...]' : transcription,
+							ru: loadingTranslate ? '... переводим' : translated || '___',
+							audio,
+						},
+					]}
+				/>
+			</BgWrapper>
 
 			<Space h={40} />
-			<WordsTable
-				words={[
-					{
-						id: 'preview',
-						en: loadingTranslate ? 'Загрузка...' : en || '___',
-						transcription: loadingTranslate ? '[...]' : transcription,
-						ru: loadingTranslate ? '... переводим' : translated || '___',
-						audio,
-					},
-				]}
-			/>
+			<BgWrapper>
+				<WordCalendar
+					userId={userId}
+					selectedDays={selectedDays}
+					setSelectedDays={setSelectedDays}
+				/>
 
-			<Space h={40} />
-
-			<WordCalendar
-				userId={userId}
-				selectedDays={selectedDays}
-				setSelectedDays={setSelectedDays}
-			/>
-
-			<Space h={40} />
-
-			<Button
-				className='max-w-80:'
-				type='submit'
-				disabled={loading || loadingTranslate}
-			>
-				{loading || loadingTranslate ? 'Загрузка...' : 'Добавить'}
-			</Button>
+				<Space h={40} />
+				<Button
+					className='max-w-80'
+					type='submit'
+					disabled={loading || loadingTranslate}
+				>
+					{loading || loadingTranslate ? 'Загрузка...' : 'Добавить'}
+				</Button>
+			</BgWrapper>
 		</form>
 	)
 }

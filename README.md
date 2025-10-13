@@ -1,40 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+## 🧠 Word Memory App
 
-## Getting Started
+Приложение для запоминания и повторения слов, созданное с использованием Next.js и Firebase.
+Позволяет пользователям сохранять новые слова, отслеживать прогресс и работать с личной статистикой.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Функционал
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🔐 Аутентификация через Firebase
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+- Вход по email / Google / анонимная авторизация
+- Защищенные пользовательские данные
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+💾 База данных Firebase Firestore
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+- Хранение слов и статистики повторений
+- Отдельные коллекции для каждого пользователя
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ 📊 Статистика обучения
 
-## Learn More
+- Подсчет количества добавленных и повторенных слов
+- Визуализация активности по дням (в стиле GitHub contribution graph)
 
-To learn more about Next.js, take a look at the following resources:
+ 🧩 Интерактивный интерфейс
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+- Добавление новых слов
+- Просмотр истории и прогресса (еще не добавлено)
+- Минималистичный UI с адаптацией под светлую/тёмную тему
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+☁️ Деплой на Vercel
 
-## Deploy on Vercel
+- CI/CD интеграция
+- Автоматическое обновление при пуше в main
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## Стек технологий
+
+- Next.js 14 (App Router)-Основа приложения
+- Firebase Auth-Авторизация пользователей
+- Firebase Firestore-База данных
+- Firebase Admin SDK-Серверная проверка токенов
+- React Hooks / Redux-Управление состоянием
+- Vercel-Хостинг и деплой
+
+## Приложение задеплоено на Vercel.
+
+[Сайт на vercel](https://wood-loop-bxtc.vercel.app)
+
+---
+
+## 🧩 Планы на будущее
+
+- Добавить уровни сложности и ежедневные цели
+- Улучшить дизайн и анимации
+- Поддержка импорта/экспорта слов
+- Превести аутентификацию на server side authentication
+- изменить стек на auth.js и prisma
+- изменить базу данных из Firebase Firestore(noSQL) на PostgreSQL
+
+---
+
+## 📸 Скриншоты
+
+ 📝 Добавление слова
+
+![Добавление слова](src/assets/add-page.png)
+
+📚 Список слов
+
+![Список слов](src/assets/words-page.png)
+
+🔐 Вход в аккаунт
+
+![Вход в аккаунт](src/assets/login-page.png)
+
+---
+
+## 🧑‍💻 Автор
+
+- Email: mailto:bekeevturat06@gmail.com
