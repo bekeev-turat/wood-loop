@@ -57,8 +57,8 @@ export function Header() {
 				<HeaderNav
 					isMobile={true}
 					className={clsx(
-						'md:hidden flex flex-col items-center gap-2 bg-white text-black transition-all duration-300 overflow-hidden py-4',
-						isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0',
+						'md:hidden flex flex-col items-center gap-2 bg-white text-black transition-all duration-300 overflow-hidden',
+						isOpen ? 'max-h-60 opacity-100 py-4' : 'max-h-0 opacity-0 py-0',
 					)}
 					onClick={() => isOpen(false)}
 				/>
